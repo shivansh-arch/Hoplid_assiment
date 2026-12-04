@@ -1,0 +1,17 @@
+# Section B: Kaggle "real-life industrial dataset of casting product" -> unzip so this path holds train/ and test/
+data_root: data/raw/casting_data/casting_data
+output_dir: results/vision
+seed: 0
+arch: resnet18            # or mobilenet_v3_small
+pretrained: true
+img_size: 224
+batch_size: 32
+workers: 2
+val_frac: 0.15
+epochs_head: 3
+epochs_finetune: 5
+patience: 2
+lr: 0.001
+max_false_reject_rate: 0.05   # ASSUMPTION: re-inspection budget for good parts
+dedupe_audit: true
+dedupe_max_distance: 4

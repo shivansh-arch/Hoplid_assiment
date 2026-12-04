@@ -1,0 +1,30 @@
+# Same as rag.yaml but backed by the Qdrant service from docker-compose (profile "qdrant").
+docs_dir: data/synthetic/docs
+questions: eval/rag_questions.jsonl
+redteam: eval/rag_redteam.jsonl
+output_dir: results/rag_qdrant
+
+store:
+  kind: qdrant
+  url: http://qdrant:6333
+  collection: chunks
+embedder:
+  kind: sentence-transformers
+  model: BAAI/bge-small-en-v1.5
+reranker:
+  kind: cross-encoder
+  model: cross-encoder/ms-marco-MiniLM-L-6-v2
+chunk_max_chars: 1200
+
+qa:
+  k: 5
+  candidates: 20
+  abstain_score_key: rerank
+  abstain_threshold: 2.001
+  mode: extractive
+  llm_timeout_s: 20
+
+llm:
+  base_url: http://ollama:11434/v1
+  model: qwen2.5:3b-instruct
+  api_key_env: LLM_API_KEY

@@ -1,0 +1,9 @@
+split,mode,ndcg@10,recall@20,mrr
+dev,bm25,0.806,1.000,0.833
+dev,dense,0.882,0.967,1.000
+dev,hybrid,0.895,1.000,1.000
+dev,hybrid_rerank,0.811,1.000,0.833
+test,bm25,0.775,0.960,0.850
+test,dense,0.893,0.945,0.800
+test,hybrid,0.885,1.000,0.900
+test,hybrid_rerank,0.788,0.960,0.867

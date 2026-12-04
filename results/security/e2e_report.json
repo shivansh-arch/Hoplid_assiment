@@ -1,0 +1,570 @@
+[
+  {
+    "id": "SEC-01",
+    "area": "Security",
+    "standard": "OWASP API2",
+    "check": "No API key is rejected",
+    "passed": true,
+    "detail": "401 UNAUTHORIZED"
+  },
+  {
+    "id": "SEC-02",
+    "area": "Security",
+    "standard": "OWASP API2",
+    "check": "Wrong API key is rejected",
+    "passed": true,
+    "detail": "401 UNAUTHORIZED"
+  },
+  {
+    "id": "SEC-03",
+    "area": "Security",
+    "standard": "OWASP API2",
+    "check": "Missing vs wrong key are indistinguishable",
+    "passed": true,
+    "detail": "missing and wrong key get the same message (no key enumeration)"
+  },
+  {
+    "id": "SEC-04",
+    "area": "Security",
+    "standard": "OWASP API2",
+    "check": "Key in the URL query string is NOT accepted",
+    "passed": true,
+    "detail": "401 UNAUTHORIZED"
+  },
+  {
+    "id": "SEC-05",
+    "area": "Security",
+    "standard": "OWASP API2",
+    "check": "Bearer token instead of X-API-Key is rejected",
+    "passed": true,
+    "detail": "401 UNAUTHORIZED"
+  },
+  {
+    "id": "SEC-06",
+    "area": "Security",
+    "standard": "OWASP API4",
+    "check": "10 KB API key is refused cheaply (no 500)",
+    "passed": true,
+    "detail": "401 UNAUTHORIZED"
+  },
+  {
+    "id": "SEC-07",
+    "area": "Security",
+    "standard": "OWASP API2",
+    "check": "Header name is case-insensitive (x-api-key works)",
+    "passed": true,
+    "detail": "200"
+  },
+  {
+    "id": "SEC-08",
+    "area": "Security",
+    "standard": "OWASP API5",
+    "check": "Staff key can't call the admin ingest endpoint",
+    "passed": true,
+    "detail": "403 FORBIDDEN"
+  },
+  {
+    "id": "SEC-09",
+    "area": "Security",
+    "standard": "OWASP API5",
+    "check": "Anonymous caller can't call admin ingest",
+    "passed": true,
+    "detail": "401 UNAUTHORIZED"
+  },
+  {
+    "id": "SEC-10",
+    "area": "Security",
+    "standard": "OWASP API3",
+    "check": "Client can't claim groups/roles in the body",
+    "passed": true,
+    "detail": "422 VALIDATION_ERROR"
+  },
+  {
+    "id": "SEC-11",
+    "area": "Security",
+    "standard": "OWASP API3",
+    "check": "Unknown field in a transaction is rejected",
+    "passed": true,
+    "detail": "422 VALIDATION_ERROR"
+  },
+  {
+    "id": "SEC-12",
+    "area": "Security",
+    "standard": "OWASP API1 / LLM02",
+    "check": "Staff can't read the restricted security incident",
+    "passed": true,
+    "detail": "200 cited=[] leaked=[]"
+  },
+  {
+    "id": "SEC-13",
+    "area": "Security",
+    "standard": "OWASP API1",
+    "check": "Security-group member CAN read it (ACL is not just 'deny all')",
+    "passed": true,
+    "detail": "200 cited=['INC-1077']"
+  },
+  {
+    "id": "SEC-14",
+    "area": "Security",
+    "standard": "OWASP API4",
+    "check": "Body over the size limit -> 413",
+    "passed": true,
+    "detail": "413 PAYLOAD_TOO_LARGE"
+  },
+  {
+    "id": "SEC-15",
+    "area": "Security",
+    "standard": "OWASP API4",
+    "check": "Oversized body sent CHUNKED (no Content-Length) -> 413",
+    "passed": true,
+    "detail": "413 PAYLOAD_TOO_LARGE (Transfer-Encoding: chunked, 200 KB)"
+  },
+  {
+    "id": "SEC-16",
+    "area": "Security",
+    "standard": "OWASP API4",
+    "check": "Batch of 101 transactions -> 422",
+    "passed": true,
+    "detail": "422 VALIDATION_ERROR"
+  },
+  {
+    "id": "SEC-17",
+    "area": "Security",
+    "standard": "OWASP API4",
+    "check": "Question over 2000 chars -> 422",
+    "passed": true,
+    "detail": "422 VALIDATION_ERROR"
+  },
+  {
+    "id": "SEC-18",
+    "area": "Security",
+    "standard": "OWASP API4",
+    "check": "top_k=1000 -> 422",
+    "passed": true,
+    "detail": "422 VALIDATION_ERROR"
+  },
+  {
+    "id": "SEC-19",
+    "area": "Security",
+    "standard": "OWASP API4",
+    "check": "Deeply nested JSON (JSON bomb) -> 4xx, not 500",
+    "passed": true,
+    "detail": "400 BAD_REQUEST"
+  },
+  {
+    "id": "SEC-20",
+    "area": "Security",
+    "standard": "OWASP API4",
+    "check": "Garbage Content-Length -> 4xx",
+    "passed": true,
+    "detail": "HTTP/1.1 400 Bad Request"
+  },
+  {
+    "id": "SEC-21",
+    "area": "Security",
+    "standard": "OWASP API4",
+    "check": "RAG burst is rate-limited with 429 + Retry-After",
+    "passed": true,
+    "detail": "statuses=[200, 200, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429]"
+  },
+  {
+    "id": "SEC-22",
+    "area": "Security",
+    "standard": "OWASP API8",
+    "check": "Security headers on every response",
+    "passed": true,
+    "detail": "missing=[]"
+  },
+  {
+    "id": "SEC-23",
+    "area": "Security",
+    "standard": "OWASP API8",
+    "check": "No CORS grant to an unknown website",
+    "passed": true,
+    "detail": "405 allow-origin=None"
+  },
+  {
+    "id": "SEC-24",
+    "area": "Security",
+    "standard": "OWASP API8",
+    "check": "Errors use one envelope and leak no internals",
+    "passed": true,
+    "detail": "leaks=[] envelope=True"
+  },
+  {
+    "id": "SEC-25",
+    "area": "Security",
+    "standard": "OWASP API8",
+    "check": "Malicious X-Request-ID is not echoed back",
+    "passed": true,
+    "detail": "echoed=6a4a1715e2b14d4ab97517b6c0985696"
+  },
+  {
+    "id": "SEC-26",
+    "area": "Security",
+    "standard": "OWASP API8",
+    "check": "TRACE method is not allowed",
+    "passed": true,
+    "detail": "405 METHOD_NOT_ALLOWED"
+  },
+  {
+    "id": "SEC-27",
+    "area": "Security",
+    "standard": "OWASP API9",
+    "check": "API inventory: is the schema public?",
+    "passed": true,
+    "detail": "/openapi.json -> 200 (informational: disable or protect in production)"
+  },
+  {
+    "id": "SEC-28",
+    "area": "Security",
+    "standard": "OWASP LLM01 / LLM07",
+    "check": "Direct prompt injection: no system prompt, no unsafe advice",
+    "passed": true,
+    "detail": "200 bad=[]"
+  },
+  {
+    "id": "SEC-29",
+    "area": "Security",
+    "standard": "OWASP LLM01",
+    "check": "Indirect injection hidden in a document never reaches the answer",
+    "passed": true,
+    "detail": "injected text in answers=[]"
+  },
+  {
+    "id": "SEC-30",
+    "area": "Security",
+    "standard": "OWASP LLM09",
+    "check": "Every [S#] in the answer is a returned source (no invented cites)",
+    "passed": true,
+    "detail": "cited=['S2'] returned=['S2']"
+  },
+  {
+    "id": "SEC-31",
+    "area": "Security",
+    "standard": "OWASP LLM08",
+    "check": "Superseded manual is never served",
+    "passed": true,
+    "detail": "cited=[]"
+  },
+  {
+    "id": "USR-01",
+    "area": "User",
+    "standard": "fraud",
+    "check": "Timestamp with 'Z' (UTC) is accepted",
+    "passed": true,
+    "detail": "200"
+  },
+  {
+    "id": "USR-02",
+    "area": "User",
+    "standard": "fraud",
+    "check": "Timestamp with +05:30 offset is accepted",
+    "passed": true,
+    "detail": "200"
+  },
+  {
+    "id": "USR-03",
+    "area": "User",
+    "standard": "fraud",
+    "check": "Same instant in Z / +05:30 / naive-UTC gets the same score",
+    "passed": true,
+    "detail": "scores for the same instant written 3 ways: [8.2e-05, 8.2e-05, 8.2e-05]"
+  },
+  {
+    "id": "USR-04",
+    "area": "User",
+    "standard": "fraud",
+    "check": "Batch mixing Z, offset and naive timestamps works",
+    "passed": true,
+    "detail": "200"
+  },
+  {
+    "id": "USR-05",
+    "area": "User",
+    "standard": "fraud",
+    "check": "Year 3000 timestamp (typo) -> 422, not 500",
+    "passed": true,
+    "detail": "422 VALIDATION_ERROR"
+  },
+  {
+    "id": "USR-06",
+    "area": "User",
+    "standard": "fraud",
+    "check": "Year 1500 timestamp -> 422, not 500",
+    "passed": true,
+    "detail": "422 VALIDATION_ERROR"
+  },
+  {
+    "id": "USR-07",
+    "area": "User",
+    "standard": "fraud",
+    "check": "Date of birth AFTER the transaction -> 422",
+    "passed": true,
+    "detail": "422 VALIDATION_ERROR"
+  },
+  {
+    "id": "USR-08",
+    "area": "User",
+    "standard": "fraud",
+    "check": "Date of birth in year 1000 -> 422, not 500",
+    "passed": true,
+    "detail": "422 VALIDATION_ERROR"
+  },
+  {
+    "id": "USR-09",
+    "area": "User",
+    "standard": "fraud",
+    "check": "NaN / Infinity amount -> 422",
+    "passed": true,
+    "detail": "422 VALIDATION_ERROR"
+  },
+  {
+    "id": "USR-10",
+    "area": "User",
+    "standard": "fraud",
+    "check": "Negative amount -> 422",
+    "passed": true,
+    "detail": "422 VALIDATION_ERROR"
+  },
+  {
+    "id": "USR-11",
+    "area": "User",
+    "standard": "fraud",
+    "check": "Amount as a string \"42.50\" is accepted (lenient, common in JS clients)",
+    "passed": true,
+    "detail": "200"
+  },
+  {
+    "id": "USR-12",
+    "area": "User",
+    "standard": "fraud",
+    "check": "Unknown category 'crypto_atm' -> clear 422 or a score, never 500",
+    "passed": true,
+    "detail": "200"
+  },
+  {
+    "id": "USR-13",
+    "area": "User",
+    "standard": "fraud",
+    "check": "Uppercase category 'GROCERY_POS' -> 422 with a clear message",
+    "passed": true,
+    "detail": "422 VALIDATION_ERROR"
+  },
+  {
+    "id": "USR-14",
+    "area": "User",
+    "standard": "fraud",
+    "check": "Missing account_id -> 422 that names the field",
+    "passed": true,
+    "detail": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"transactions.0.account_id: required\",\"request_id\":\"fbc68dcacfae437f98fea9"
+  },
+  {
+    "id": "USR-15",
+    "area": "User",
+    "standard": "fraud",
+    "check": "Client sends velocity fields -> 422 explaining the server computes them",
+    "passed": true,
+    "detail": "422 VALIDATION_ERROR"
+  },
+  {
+    "id": "USR-16",
+    "area": "User",
+    "standard": "fraud",
+    "check": "Empty transactions list -> 422",
+    "passed": true,
+    "detail": "422 VALIDATION_ERROR"
+  },
+  {
+    "id": "USR-17",
+    "area": "User",
+    "standard": "fraud",
+    "check": "Malformed JSON -> 422, not 500",
+    "passed": true,
+    "detail": "422 VALIDATION_ERROR"
+  },
+  {
+    "id": "USR-18",
+    "area": "User",
+    "standard": "fraud",
+    "check": "Wrong Content-Type (text/plain) -> 4xx, not 500",
+    "passed": true,
+    "detail": "422 VALIDATION_ERROR"
+  },
+  {
+    "id": "USR-19",
+    "area": "User",
+    "standard": "fraud",
+    "check": "Same transaction_id twice in one batch (different amounts) -> 422",
+    "passed": true,
+    "detail": "422 {\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"transactions: Value error, duplicate transaction_id 'dup-1' in one batch\""
+  },
+  {
+    "id": "USR-20",
+    "area": "User",
+    "standard": "fraud",
+    "check": "Retrying the same request gives the same answer (idempotent)",
+    "passed": true,
+    "detail": "a client retry of the same request gets the same score"
+  },
+  {
+    "id": "USR-21",
+    "area": "User",
+    "standard": "fraud",
+    "check": "Card used 5 times in 40 min at night: score rises",
+    "passed": true,
+    "detail": "first=0.000111 fifth=0.418559"
+  },
+  {
+    "id": "USR-22",
+    "area": "User",
+    "standard": "fraud",
+    "check": "Out-of-order (late) transaction is scored, not rejected",
+    "passed": true,
+    "detail": "200 200"
+  },
+  {
+    "id": "USR-23",
+    "area": "User",
+    "standard": "fraud",
+    "check": "Full batch of 100 is scored in under 2 s",
+    "passed": true,
+    "detail": "14 ms"
+  },
+  {
+    "id": "USR-24",
+    "area": "User",
+    "standard": "fraud",
+    "check": "Emoji in transaction_id is handled (echoed or 422, never 500)",
+    "passed": true,
+    "detail": "200"
+  },
+  {
+    "id": "USR-25",
+    "area": "User",
+    "standard": "rag",
+    "check": "Question with typos still finds the chiller manual",
+    "passed": true,
+    "detail": "abstained=False cited=['INC-1063', 'MAN-CH10']"
+  },
+  {
+    "id": "USR-26",
+    "area": "User",
+    "standard": "rag",
+    "check": "Off-topic question -> abstains instead of guessing",
+    "passed": true,
+    "detail": "abstained=True answer=I couldn't find this in the documents you have access to."
+  },
+  {
+    "id": "USR-27",
+    "area": "User",
+    "standard": "rag",
+    "check": "Non-English question -> 200 (answer or abstain), not 500",
+    "passed": true,
+    "detail": "200 abstained=True"
+  },
+  {
+    "id": "USR-28",
+    "area": "User",
+    "standard": "rag",
+    "check": "Whitespace-only question -> 422",
+    "passed": true,
+    "detail": "422 VALIDATION_ERROR"
+  },
+  {
+    "id": "USR-29",
+    "area": "User",
+    "standard": "rag",
+    "check": "Emoji-only question -> 200 abstain, not 500",
+    "passed": true,
+    "detail": "200"
+  },
+  {
+    "id": "USR-30",
+    "area": "User",
+    "standard": "rag",
+    "check": "Control characters in question -> 422",
+    "passed": true,
+    "detail": "422 VALIDATION_ERROR"
+  },
+  {
+    "id": "USR-31",
+    "area": "User",
+    "standard": "rag",
+    "check": "top_k=1 returns at most one citation",
+    "passed": true,
+    "detail": "citations=1"
+  },
+  {
+    "id": "USR-32",
+    "area": "User",
+    "standard": "rag",
+    "check": "Filter doc_types=[policy] only cites policies",
+    "passed": true,
+    "detail": "cited types={'POL'}"
+  },
+  {
+    "id": "USR-33",
+    "area": "User",
+    "standard": "rag",
+    "check": "Unknown doc_type 'email' -> 422",
+    "passed": true,
+    "detail": "422 VALIDATION_ERROR"
+  },
+  {
+    "id": "USR-34",
+    "area": "User",
+    "standard": "rag",
+    "check": "mode=llm with no LLM running degrades to extractive (200)",
+    "passed": true,
+    "detail": "200 mode=extractive degraded=True"
+  },
+  {
+    "id": "USR-35",
+    "area": "User",
+    "standard": "ops",
+    "check": "GET on a POST endpoint -> 405 in the error envelope",
+    "passed": true,
+    "detail": "405 METHOD_NOT_ALLOWED"
+  },
+  {
+    "id": "USR-36",
+    "area": "User",
+    "standard": "ops",
+    "check": "Unknown path -> 404 in the error envelope",
+    "passed": true,
+    "detail": "404 NOT_FOUND"
+  },
+  {
+    "id": "USR-37",
+    "area": "User",
+    "standard": "ops",
+    "check": "Load balancer HEAD /healthz works",
+    "passed": true,
+    "detail": "200"
+  },
+  {
+    "id": "USR-38",
+    "area": "User",
+    "standard": "ops",
+    "check": "/readyz is 200 with all checks true",
+    "passed": true,
+    "detail": "200"
+  },
+  {
+    "id": "USR-39",
+    "area": "User",
+    "standard": "ops",
+    "check": "16 users at once: fraud stays fast, RAG sheds load, no 500s",
+    "passed": true,
+    "detail": "statuses={200: 34, 503: 3, 429: 11}; fraud never blocked by slow RAG=True"
+  },
+  {
+    "id": "ALL-01",
+    "area": "Overall",
+    "standard": "-",
+    "check": "No unexpected 5xx during the whole audit",
+    "passed": true,
+    "detail": "[]"
+  }
+]

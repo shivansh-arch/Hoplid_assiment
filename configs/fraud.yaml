@@ -1,0 +1,34 @@
+# Section A experiment config. Dates match the Kaggle Sparkov files (Jan 2019 - Dec 2020).
+seed: 0
+output_dir: results/fraud
+model_dir: models/fraud_xgb
+model_version: fraud-xgb-1
+
+data:
+  # Put the Kaggle files here. If missing, a labelled SYNTHETIC-FALLBACK sample is generated instead.
+  paths: [data/raw/fraudTrain.csv, data/raw/fraudTest.csv]
+  sample_accounts_frac: 1.0   # e.g. 0.3 for a faster run on a laptop (whole accounts are sampled)
+  synthetic:
+    n_accounts: 250
+    seed: 7
+
+split:
+  val_start: "2020-03-01"
+  test_start: "2020-07-01"
+  embargo_days: 7            # ASSUMPTION: label-maturity gap between periods
+
+# ASSUMPTION: a false alert costs a fixed review cost; a missed fraud costs its amount.
+cost_fp: 5.0
+
+xgboost:
+  n_estimators: 600
+  learning_rate: 0.05
+  max_depth: 6
+  subsample: 0.8
+  colsample_bytree: 0.8
+  min_child_weight: 1
+  early_stopping_rounds: 50
+
+ablation:
+  n_seeds: 3
+  n_boot: 500

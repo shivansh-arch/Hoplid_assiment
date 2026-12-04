@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/v1/rag/query,CatchResponseError('shed 503 OVERLOADED'),359,2026-12-02T09:00:33Z,2026-12-02T09:01:12Z

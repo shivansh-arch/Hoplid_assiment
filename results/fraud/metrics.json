@@ -1,0 +1,151 @@
+{
+  "facts": {
+    "source": "SYNTHETIC-FALLBACK",
+    "target_definition": "is_fraud = 1 if the (simulated) transaction was generated as fraudulent by Sparkov; label is known at generation time, so the dataset has no label delay. We emulate label delay with an embargo gap between splits.",
+    "rows": 183853,
+    "accounts": 250,
+    "date_min": "2019-01-01 00:00:25",
+    "date_max": "2020-12-31 23:57:50",
+    "fraud_rows": 1345,
+    "fraud_rate": 0.007315627158653925,
+    "splits": {
+      "train": {
+        "rows": 105360,
+        "fraud_rate": 0.007877752467729688,
+        "from": "2019-01-01 00:00:25",
+        "to": "2020-02-22 23:35:16"
+      },
+      "val": {
+        "rows": 28888,
+        "fraud_rate": 0.006750207698698421,
+        "from": "2020-03-01 00:13:20",
+        "to": "2020-06-23 23:49:34"
+      },
+      "test": {
+        "rows": 46127,
+        "fraud_rate": 0.006698896524811932,
+        "from": "2020-07-01 00:09:42",
+        "to": "2020-12-31 23:57:50"
+      }
+    },
+    "account_overlap_train_test": {
+      "test_rows_with_seen_account": 1.0,
+      "test_accounts": 250,
+      "new_accounts_in_test": 0
+    }
+  },
+  "results": [
+    {
+      "model": "dummy_always_legit",
+      "val": {
+        "pr_auc": 0.006750207698698421,
+        "roc_auc": 0.5,
+        "brier": 0.006705913751929025
+      },
+      "test": {
+        "pr_auc": 0.006698896524811932,
+        "roc_auc": 0.5,
+        "brier": 0.006655411011495947,
+        "threshold": null,
+        "precision": 0.0,
+        "recall": 0.0,
+        "accuracy": 0.9933011034751881,
+        "amount_recall": 0.0,
+        "alerts_per_1k": 0.0,
+        "cost": 29621.050000000003,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 309,
+          "tn": 45818
+        }
+      }
+    },
+    {
+      "model": "logistic_regression",
+      "val": {
+        "pr_auc": 0.18439503604899535,
+        "roc_auc": 0.9466066502416832,
+        "brier": 0.06703784015318677
+      },
+      "test": {
+        "pr_auc": 0.25359173549973907,
+        "roc_auc": 0.9521636258612061,
+        "brier": 0.08764046109048164,
+        "threshold": 0.8637672584656804,
+        "precision": 0.10792492179353493,
+        "recall": 0.6699029126213593,
+        "accuracy": 0.9606954711990808,
+        "amount_recall": 0.7676756900920122,
+        "alerts_per_1k": 41.5808528627485,
+        "cost": 15436.689999999999,
+        "confusion": {
+          "tp": 207,
+          "fp": 1711,
+          "fn": 102,
+          "tn": 44107
+        }
+      }
+    },
+    {
+      "model": "xgboost",
+      "val": {
+        "pr_auc": 0.836312257301947,
+        "roc_auc": 0.9922448698735598,
+        "brier": 0.0022724758988431066
+      },
+      "test": {
+        "pr_auc": 0.7741287213014794,
+        "roc_auc": 0.9886690424658925,
+        "brier": 0.0027843358556421155,
+        "threshold": 0.0409812293946743,
+        "precision": 0.34805194805194806,
+        "recall": 0.8673139158576052,
+        "accuracy": 0.9882281527088256,
+        "amount_recall": 0.9156306072877227,
+        "alerts_per_1k": 16.693043120081516,
+        "cost": 5009.11,
+        "confusion": {
+          "tp": 268,
+          "fp": 502,
+          "fn": 41,
+          "tn": 45316
+        }
+      }
+    }
+  ],
+  "leakage_demo": {
+    "pr_auc_random_split": 0.9204843065268282,
+    "pr_auc_time_split": 0.7741287213014794,
+    "inflation": 0.14635558522534886
+  },
+  "ablation": {
+    "question": "Do point-in-time velocity features improve test PR-AUC?",
+    "decision_rule": "adopt if the 95% account-level bootstrap CI of delta excludes 0",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "pr_auc_row_features_only": {
+      "mean": 0.4522629083142344,
+      "std": 0.07362342382068582
+    },
+    "pr_auc_with_velocity": {
+      "mean": 0.7655325321998298,
+      "std": 0.007785701851528599
+    },
+    "bootstrap_delta": 0.4258971205380972,
+    "ci95": [
+      0.3747869952793307,
+      0.47801997024162673
+    ],
+    "n_boot": 500,
+    "adopt": true
+  },
+  "assumptions": {
+    "cost_fp": 5.0,
+    "fn_cost": "transaction amount",
+    "embargo_days": 7
+  }
+}

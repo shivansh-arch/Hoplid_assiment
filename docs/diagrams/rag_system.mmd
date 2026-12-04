@@ -1,0 +1,27 @@
+%% D: retrieval/agent system - ingest path and question-answering path
+flowchart LR
+  subgraph Ingest["Ingest (idempotent sync)"]
+    SRC[Markdown docs + front-matter] --> PARSE[Parse + validate]
+    PARSE --> HASH{content hash changed?}
+    HASH -- no --> SKIP[skip]
+    HASH -- yes --> SCAN[Injection scan -> flag]
+    SCAN --> CHUNK[Heading-aware chunks\nlists/tables atomic]
+    CHUNK --> EMB[Embed bge-small]
+    EMB --> VDB[(Vector store\nInMemory / Qdrant)]
+    VDB --> BM25[(BM25 rebuilt\nfrom store)]
+  end
+  subgraph QA["Question answering"]
+    Q[Question + API key] --> AUTH[Auth -> user groups]
+    AUTH --> FILT[Pre-filter: status=current,\nacl in groups]
+    FILT --> HYB[BM25 + dense -> RRF]
+    HYB --> RR[Cross-encoder rerank]
+    RR --> ABS{top score >= tau?}
+    ABS -- no --> NO[Abstain + say so]
+    ABS -- yes --> SAN[Sanitise + wrap as untrusted]
+    SAN --> GEN[Extractive or LLM]
+    GEN --> VAL{citations valid,\nsafe output?}
+    VAL -- no --> FB[Extractive fallback\ndegraded=true]
+    VAL -- yes --> ANS[Answer + citations]
+  end
+  VDB -.-> HYB
+  BM25 -.-> HYB

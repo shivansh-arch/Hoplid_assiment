@@ -1,0 +1,16 @@
+%% G: model lifecycle with validation gates and rollback
+flowchart LR
+  D[Data sources] --> V[Validation\nschema + data contracts]
+  V --> S[(Versioned snapshot\ncontent hash)]
+  S --> T[Training pipeline\nparams, code SHA, data version]
+  T --> E{Eval gate vs champion\noverall, slices, fairness,\nlatency, size}
+  E -- fail --> X[Stop + report]
+  E -- pass --> R[(Registry: version,\nmodel card, lineage,\nalias challenger)]
+  R --> B[Build image, tests, scan]
+  B --> ST[Staging]
+  ST --> SH[Shadow: mirrored traffic,\nno user impact]
+  SH --> CA[Canary: small pre-set share]
+  CA --> F[Full rollout\nalias champion]
+  F --> M[Monitoring: health, latency,\ncost, drift, quality]
+  M -- rollback criteria hit --> RB[Rollback: alias flip\nto previous version]
+  M -- drift / schedule --> T

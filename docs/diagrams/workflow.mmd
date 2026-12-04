@@ -1,0 +1,24 @@
+%% D/Q17: approval-gated maintenance workflow (state machine)
+stateDiagram-v2
+  [*] --> Running: start(user, roles from API key)
+  Running --> Failed: validation error / tool failed after retries
+  Running --> LinkedExisting: open work order already exists
+  Running --> AwaitingApproval: draft validated (priority from POL-SEV)
+  note right of Running
+    get_asset (read, retried with backoff+jitter, timeout)
+    retrieve procedure + change policy (RAG)
+    find_open_work_orders (read, dedupe)
+  end note
+  AwaitingApproval --> Expired: TTL passed (no action taken)
+  AwaitingApproval --> Rejected: supervisor rejects
+  AwaitingApproval --> Completed: supervisor (not requester) approves
+  note right of Completed
+    create_work_order(draft, idempotency_key) - write, approval required
+    notify(#maintenance)
+    every call written to the audit log
+  end note
+  Completed --> [*]
+  Rejected --> [*]
+  Expired --> [*]
+  Failed --> [*]
+  LinkedExisting --> [*]

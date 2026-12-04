@@ -1,0 +1,54 @@
+{
+  "created_at": "2026-12-02T09:08:33.762393+00:00",
+  "git_sha": "HEAD",
+  "python": "3.13.18",
+  "packages": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "sentence-transformers": "6.3.0",
+    "torch": "2.15.0+cpu"
+  },
+  "config": {
+    "seed": 0,
+    "output_dir": "results/fraud",
+    "model_dir": "models/fraud_xgb",
+    "model_version": "fraud-xgb-1",
+    "data": {
+      "paths": [
+        "data/raw/fraudTrain.csv",
+        "data/raw/fraudTest.csv"
+      ],
+      "sample_accounts_frac": 1.0,
+      "synthetic": {
+        "n_accounts": 250,
+        "seed": 7
+      }
+    },
+    "split": {
+      "val_start": "2020-03-01",
+      "test_start": "2020-07-01",
+      "embargo_days": 7
+    },
+    "cost_fp": 5.0,
+    "xgboost": {
+      "n_estimators": 600,
+      "learning_rate": 0.05,
+      "max_depth": 6,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "min_child_weight": 1,
+      "early_stopping_rounds": 50
+    },
+    "ablation": {
+      "n_seeds": 3,
+      "n_boot": 500
+    }
+  },
+  "inputs": {},
+  "metrics": {
+    "xgboost_test_pr_auc": 0.7741287213014794,
+    "source": "SYNTHETIC-FALLBACK"
+  }
+}

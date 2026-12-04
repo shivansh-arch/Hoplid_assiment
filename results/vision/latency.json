@@ -1,0 +1,36 @@
+{
+  "img_size": 224,
+  "threads": 1,
+  "runs": 40,
+  "results": {
+    "resnet18_torch_fp32": {
+      "p50_ms": 37.12,
+      "p95_ms": 43.01
+    },
+    "resnet18_onnx_fp32": {
+      "p50_ms": 23.86,
+      "p95_ms": 24.81,
+      "size_mb": 44.7
+    },
+    "resnet18_onnx_int8_dynamic": {
+      "p50_ms": 120.42,
+      "p95_ms": 140.05,
+      "size_mb": 11.2
+    },
+    "mobilenet_v3_small_torch_fp32": {
+      "p50_ms": 4.07,
+      "p95_ms": 4.29
+    },
+    "mobilenet_v3_small_onnx_fp32": {
+      "p50_ms": 1.65,
+      "p95_ms": 1.71,
+      "size_mb": 6.1
+    },
+    "mobilenet_v3_small_onnx_int8_dynamic": {
+      "p50_ms": 17.01,
+      "p95_ms": 17.85,
+      "size_mb": 1.7
+    }
+  },
+  "note": "random weights: latency/size only; accuracy must be re-measured per option"
+}

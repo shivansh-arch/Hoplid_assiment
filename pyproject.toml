@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aiml-assessment"
+version = "0.1.0"
+description = "AI/ML engineering assessment: fraud ML, defect vision, hybrid retrieval, RAG, and a FastAPI inference service."
+requires-python = ">=3.11"
+readme = "README.md"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "scikit-learn>=1.4",
+  "xgboost>=2.0",
+  "matplotlib>=3.8",
+  "pyyaml>=6.0",
+  "scipy>=1.11",
+  "httpx>=0.27",
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.29",
+  "pydantic>=2.6",
+  "pydantic-settings>=2.2",
+]
+
+[project.optional-dependencies]
+# Real embedding + reranking models (downloads ~250 MB from Hugging Face on first use).
+ml = ["sentence-transformers>=3.0", "torch>=2.2"]
+# Production vector store adapter.
+qdrant = ["qdrant-client>=1.9"]
+# Shared state across API replicas: global rate limits + fraud account history (AIML_STATE_BACKEND=redis).
+redis = ["redis>=5.0"]
+# Section B (vision).
+vision = ["torch>=2.2", "torchvision>=0.17", "scikit-image>=0.22", "imagehash>=4.3", "onnx>=1.16", "onnxruntime>=1.17"]
+# rank-bm25 is the reference implementation the sparse BM25 index is tested against.
+dev = ["pytest>=8.0", "ruff>=0.4", "locust>=2.24", "rank-bm25>=0.2.2", "redis>=5.0", "fakeredis[lua]>=2.23"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["slow: needs model downloads or heavy compute"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+ignore = ["S101", "S311", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "B"]
+"scripts/**" = ["S"]

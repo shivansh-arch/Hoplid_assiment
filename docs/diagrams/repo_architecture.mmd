@@ -1,0 +1,12 @@
+%% How the submission fits together
+flowchart TB
+  A[A fraud/: time split, PIT features,\nXGBoost, cost threshold] -->|model.json + metadata.json| E
+  C[C retrieval eval: resumes vs JDs] --> CORE[retrieval/ core: BM25, dense,\nRRF, rerank, metrics]
+  D[D rag/: ingest, QA, guards] --> CORE
+  D --> E[E api/: FastAPI\n/v1/fraud/score  /v1/rag/query]
+  AG[agent/: approval workflow Q17] --> D
+  B[B vision/: HOG baseline, ResNet-18,\nlatency benchmark] --> R[(results/ + manifests)]
+  A --> R
+  C --> R
+  D --> R
+  E --> DK[Docker + CI gates]

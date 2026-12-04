@@ -1,0 +1,19 @@
+# Section C: resume <-> JD retrieval evaluation (SYNTHETIC corpus).
+resumes: data/synthetic/resumes.jsonl
+jds: data/synthetic/jds.jsonl
+qrels: eval/resume_qrels.csv
+output_dir: results/retrieval
+
+embedder:
+  kind: sentence-transformers      # "hashing" = offline, non-semantic (tests only)
+  model: BAAI/bge-small-en-v1.5
+reranker:
+  kind: cross-encoder              # "identity" = off
+  model: cross-encoder/ms-marco-MiniLM-L-6-v2
+
+chunk_max_chars: 600
+k_chunks: 100      # chunks fetched per retriever before aggregation
+rerank_top: 60     # chunks the cross-encoder rescores (tuned on dev JDs only)
+rrf_k: 60
+aggregate: max
+k: 10              # nDCG@10, Recall@20

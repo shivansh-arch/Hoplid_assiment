@@ -1,0 +1,39 @@
+{
+  "version": "fraud-xgb-1",
+  "numeric_features": [
+    "log_amt",
+    "hour",
+    "dow",
+    "is_night",
+    "age_years",
+    "distance_km",
+    "log_city_pop",
+    "txn_count_1h",
+    "txn_count_24h",
+    "amt_ratio_to_prior_mean",
+    "log_secs_since_prev",
+    "n_prior_txn"
+  ],
+  "categories": [
+    "entertainment",
+    "food_dining",
+    "gas_transport",
+    "grocery_net",
+    "grocery_pos",
+    "health_fitness",
+    "home",
+    "kids_pets",
+    "misc_net",
+    "misc_pos",
+    "personal_care",
+    "shopping_net",
+    "shopping_pos",
+    "travel"
+  ],
+  "threshold": 0.0409812293946743,
+  "cost_fp": 5.0,
+  "data_source": "SYNTHETIC-FALLBACK",
+  "metrics": {
+    "test_pr_auc": 0.7741287213014794
+  }
+}

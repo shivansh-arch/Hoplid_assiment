@@ -1,0 +1,34 @@
+%% F: scalable AI platform (10k -> 1M users). Capacities are assumptions, not measurements.
+flowchart TB
+  C[Web / mobile clients] --> CDN[CDN + WAF]
+  CDN --> GW[API gateway\nOAuth2/JWT, rate limits, routing]
+  GW --> APP[Stateless app services\nautoscaled on concurrency/p95]
+  subgraph Sync["Synchronous path (user is waiting)"]
+    APP --> CACHE[(Redis: embedding cache,\nresult cache, rate counters)]
+    APP --> FS[(Online feature store)]
+    APP --> MS_CPU[Model serving CPU pool\ntabular fraud model]
+    APP --> MS_GPU[Model serving GPU pool\nembed/rerank/LLM, dynamic batching]
+    APP --> VDB[(Vector DB, replicated + sharded)]
+  end
+  subgraph Async["Asynchronous path"]
+    APP --> Q[[Queue / log Kafka]]
+    Q --> W[Workers: ingestion + embedding,\nbatch scoring, notifications]
+    W --> DLQ[[Dead-letter queue]]
+    W --> VDB
+  end
+  subgraph Data["Data stores"]
+    APP --> DB[(OLTP Postgres)]
+    W --> LAKE[(Object store / lake)]
+    LAKE --> OFS[(Offline feature store)]
+  end
+  subgraph Offline["Offline training"]
+    OFS --> TRAIN[Scheduled training\norchestrator]
+    TRAIN --> TRACK[Experiment tracking]
+    TRAIN --> REG[(Model registry\nchampion / challenger)]
+    REG --> CICD[CI/CD gates\nshadow -> canary -> full]
+    CICD --> MS_CPU
+    CICD --> MS_GPU
+  end
+  OBS[Observability: metrics, logs, traces OTel,\nmodel monitoring, alerting] -.-> APP
+  OBS -.-> MS_GPU
+  OBS -.-> W

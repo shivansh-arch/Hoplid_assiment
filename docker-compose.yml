@@ -1,0 +1,61 @@
+# Local demo.   cp .env.example .env   then   docker compose up --build
+# Default: API with an in-process vector store.  With Qdrant:  docker compose --profile qdrant up --build
+# Shared state (rate limits + fraud account history) for more than one replica:  make up-redis
+# With a local LLM (Ollama):  docker compose --profile llm up --build   then
+#   docker compose exec ollama ollama pull qwen2.5:3b-instruct
+services:
+  api:
+    build: .
+    image: aiml-assessment-api:local
+    env_file: .env
+    environment:
+      AIML_RAG_CONFIG: ${AIML_RAG_CONFIG:-configs/rag.yaml}
+      AIML_STATE_BACKEND: ${AIML_STATE_BACKEND:-memory}
+      AIML_REDIS_URL: ${AIML_REDIS_URL:-redis://redis:6379/0}
+    ports:
+      - "127.0.0.1:8000:8000"   # bind to localhost only
+    read_only: true              # immutable container filesystem; only /app/var and /tmp are writable
+    tmpfs:
+      - /tmp
+    volumes:
+      - index-data:/app/var
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 2g
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    profiles: [qdrant]
+    volumes:
+      - qdrant-data:/qdrant/storage
+    expose:
+      - "6333"
+
+  redis:
+    image: redis:7.4-alpine
+    profiles: [redis]
+    command: ["redis-server", "--appendonly", "yes"]   # account history survives a restart
+    volumes:
+      - redis-data:/data
+    expose:
+      - "6379"
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: [llm]
+    volumes:
+      - ollama-data:/root/.ollama
+    expose:
+      - "11434"
+
+volumes:
+  index-data:
+  redis-data:
+  qdrant-data:
+  ollama-data:
