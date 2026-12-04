@@ -11,6 +11,7 @@ Ops        GET /healthz (liveness), GET /readyz (dependencies ready), POST /v1/a
 from __future__ import annotations
 
 import asyncio
+import inspect
 import logging
 import time
 from contextlib import asynccontextmanager
@@ -126,7 +127,15 @@ def create_app(settings: Settings | None = None, qa: QAService | None = None,
         log.info("startup complete", extra={"fraud_model": bool(app.state.fraud_model)})
         yield
 
-    app = FastAPI(title="AI/ML assessment inference API", version="1.0.0", lifespan=lifespan)
+    fastapi_options = {}
+    if "telemetry" in inspect.signature(FastAPI).parameters:
+        fastapi_options["telemetry"] = {"logs": False}
+    app = FastAPI(
+        title="AI/ML assessment inference API",
+        version="1.0.0",
+        lifespan=lifespan,
+        **fastapi_options,
+    )
     app.state.settings = settings
     app.state.qa = qa
     app.state.fraud_model = fraud_model
@@ -220,4 +229,3 @@ def create_app(settings: Settings | None = None, qa: QAService | None = None,
                               flagged_docs=sorted(report.flagged))
 
     return app
-
